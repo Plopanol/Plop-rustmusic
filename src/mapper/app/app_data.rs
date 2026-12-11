@@ -202,7 +202,7 @@ impl Data {
 
 impl Section {
     /// Clé, clé de traduction du libellé et icône de chaque onglet, dans l'ordre de référence.
-    pub const ALL: [(Section, &'static str, &'static str, &'static str); 8] = [
+    pub const ALL: [(Section, &'static str, &'static str, &'static str); 9] = [
         (Section::Tracks, "tracks", "library.tracks", "material-symbols:music-note-rounded"),
         (
             Section::Artists,
@@ -220,6 +220,7 @@ impl Section {
         ),
         (Section::Quality, "quality", "library.quality", "material-symbols:graphic-eq-rounded"),
         (Section::Folders, "folders", "nav.folders", "material-symbols:folder-outline-rounded"),
+        (Section::Sagas, "sagas", "library.sagas", "material-symbols:auto-stories-outline-rounded"),
         (Section::Mixes, "mixes", "library.mixes", "material-symbols:shuffle-rounded"),
     ];
 

@@ -28,6 +28,7 @@ impl MusicApp {
         let icon = match key {
             "genres" => "material-symbols:sell-outline-rounded",
             "folders" => "material-symbols:folder-open-outline-rounded",
+            "sagas" => "material-symbols:auto-stories-outline-rounded",
             _ => "material-symbols:library-music-outline-rounded",
         };
         let count = |n: i64, one: &str, many: &str| (intl::number(n), t(if n == 1 { one } else { many }));
@@ -145,6 +146,16 @@ impl MusicApp {
                         (dirs.len() as i64, "library_head.folders_one", "library_head.folders_n"),
                         (dirs.iter().map(|d| d.total_files).sum(), "library_head.files_one", "library_head.files_n"),
                         (library.total_tracks, "library_head.tracks_one", "library_head.tracks_n"),
+                    ],
+                    None,
+                ))
+            }
+            Route::Library(Section::Sagas) => {
+                let sagas = self.views.sagas.as_ref().map(|p| p.sagas.as_slice()).unwrap_or_default();
+                Some((
+                    vec![
+                        (sagas.len() as i64, "library_head.sagas_one", "library_head.sagas_n"),
+                        (sagas.iter().map(|s| s.track_count as i64).sum(), "library_head.tracks_one", "library_head.tracks_n"),
                     ],
                     None,
                 ))

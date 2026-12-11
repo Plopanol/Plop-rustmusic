@@ -78,6 +78,8 @@ pub async fn save_playback_position(
     if crate::service::podcast::podcast_service::save_position(&state.pool, Path::new(&path), position, duration).await {
         return Ok(());
     }
+    // Une saga garde sa propre progression ; les récents suivent quand même.
+    crate::commands::library::saga_command::save_position(&state.pool, &path, position, duration).await;
     RecentFileRepository::save_position(&state.pool, profile_id, &path, position)
         .await
         .map_err(AppError::from)

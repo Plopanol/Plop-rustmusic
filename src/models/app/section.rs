@@ -8,5 +8,7 @@ pub enum Section {
     Years,
     Quality,
     Folders,
+    /// Livres audio et feuilletons : dossiers marqués, repris là où on s'est arrêté.
+    Sagas,
     Mixes,
 }

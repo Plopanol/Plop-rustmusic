@@ -4,7 +4,7 @@
 use std::path::Path;
 
 use crate::app::music_app::MusicApp;
-use crate::commands::library::library_command;
+use crate::commands::library::{library_command, saga_command};
 use crate::commands::online::{podcast_command, scrobble_command};
 use crate::commands::playback::recent_command;
 use crate::app::platform::app_state::AppState;
@@ -13,6 +13,9 @@ use crate::mapper::player::listening::{listen_threshold, resume_point, scrobble_
 
 /// Écart entre deux enregistrements de la position (une écriture disque).
 const SAVE_EVERY: f64 = 5.;
+
+/// Secondes réécoutées à la reprise d'un morceau de saga, pour retrouver le fil.
+const SAGA_REWIND: f64 = 10.;
 
 impl MusicApp {
     /// Un morceau commence (lancé, ou enchaîné par le moteur) : il entre dans l'historique et
@@ -36,6 +39,7 @@ impl MusicApp {
             },
             |me, ()| {
                 me.load_recent();
+                me.sagas_refresh_if_shown();
                 false
             },
         );
@@ -87,6 +91,38 @@ impl MusicApp {
         }
     }
 
+    /// Un morceau de saga reprend toujours où on l'a laissé, un peu avant ; un morceau marqué
+    /// écouté repart du début. Hors saga, rien ne change.
+    fn saga_resume(&mut self, path: &str) {
+        let app = self.backend.app.clone();
+        let track = path.to_string();
+        let request = track.clone();
+        self.backend.call(
+            async move { saga_command::saga_resume_position(app.state(), request).await },
+            move |me, saved| {
+                let Some(saved) = saved.ok().flatten() else { return false };
+                // Un autre morceau a pu être lancé entre-temps.
+                if me.data.player.path.as_deref() != Some(track.as_str()) {
+                    return false;
+                }
+                if saved <= SAGA_REWIND {
+                    // Au début de la saga : la reprise des récents ne s'applique pas.
+                    if me.data.player.seek_when_ready.as_ref().is_some_and(|(p, _)| *p == track) {
+                        me.data.player.seek_when_ready = None;
+                    }
+                    return false;
+                }
+                let at = saved - SAGA_REWIND;
+                if me.data.player.preparing {
+                    me.data.player.seek_when_ready = Some((track, at));
+                } else {
+                    me.seek(at);
+                }
+                true
+            },
+        );
+    }
+
     /// Où reprendre `path` : un épisode à sa position enregistrée ; un morceau seulement à la
     /// première lecture de la session, avec « Reprendre la lecture » activé.
     pub(crate) fn resume_when_ready(&mut self, path: &str) {
@@ -114,6 +150,7 @@ impl MusicApp {
             );
             return;
         }
+        self.saga_resume(path);
         if !first || !self.data.flag_default_on("resume_playback") {
             return;
         }

@@ -53,6 +53,7 @@ pub enum Msg {
     Genres(crate::models::genres::GenresMsg),
     Genre(crate::models::genres::GenreMsg),
     Years(crate::models::years::YearsMsg),
+    Sagas(crate::models::sagas::SagasMsg),
     Quality(crate::models::quality::QualityMsg),
     Home(crate::models::home::HomeMsg),
     Folders(crate::models::folders::FoldersMsg),

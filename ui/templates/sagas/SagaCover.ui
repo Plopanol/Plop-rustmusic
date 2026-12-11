@@ -1,0 +1,5 @@
+{#if card.cover.is_some()}
+    <img class="absolute inset-0 w-full h-full object-cover" src={cx.resources.cover_small(&card.cover)} alt="">
+{:else}
+    <div class="absolute inset-0 flex items-center justify-center text-(--rg-g)"><Icon icon="material-symbols:auto-stories-outline-rounded" width={34} /></div>
+{/if}

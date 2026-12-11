@@ -17,6 +17,7 @@ pub(crate) mod podcasts;
 pub(crate) mod profiles;
 pub(crate) mod quality;
 pub(crate) mod radios;
+pub(crate) mod sagas;
 pub(crate) mod search;
 pub(crate) mod servers;
 pub(crate) mod settings;

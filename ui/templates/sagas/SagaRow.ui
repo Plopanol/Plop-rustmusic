@@ -1,0 +1,31 @@
+<div class="group flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-(--rg-s2)">
+    {#if row.finished}
+        <button class="w-7 h-7 shrink-0 flex items-center justify-center rounded-full cursor-pointer text-(--rg-g)"
+                title={t("saga_view.mark_unfinished")} onclick={Msg::Sagas(SagasMsg::Finished(card.id, row.path.clone(), false))}>
+            <Icon icon="material-symbols:check-circle-rounded" width={20} />
+        </button>
+    {:else}
+        <button class="w-7 h-7 shrink-0 flex items-center justify-center rounded-full cursor-pointer text-(--rg-mu2) hover:text-(--rg-tx)"
+                title={t("saga_view.mark_finished")} onclick={Msg::Sagas(SagasMsg::Finished(card.id, row.path.clone(), true))}>
+            <Icon icon="material-symbols:radio-button-unchecked" width={20} />
+        </button>
+    {/if}
+    <div class="w-8 shrink-0 text-right font-mono text-[12px] text-(--rg-mu)">{row.number}</div>
+    <button class="flex-1 min-w-0 flex flex-col items-start text-left cursor-pointer" title={row.path.as_str()} onclick={Msg::Sagas(SagasMsg::Play(card.id, row.path.clone()))}>
+        {#if row.playing}
+            <div class="w-full truncate text-sm font-semibold text-(--rg-gtx)">{row.title}</div>
+        {:else}
+            <div class="w-full truncate text-sm text-(--rg-tx)">{row.title}</div>
+        {/if}
+        {#if let Some(p) = row.progress}
+            <div class="mt-1 w-60 max-w-full h-1 rounded-full bg-(--rg-bd) overflow-hidden">
+                <div class="h-full bg-(--rg-g)" style:width={Length::Percent(p)}></div>
+            </div>
+        {/if}
+    </button>
+    <div class="shrink-0 font-mono text-[12px] text-(--rg-mu)">{row.time}</div>
+    <button class="w-8 h-8 shrink-0 flex items-center justify-center rounded-full cursor-pointer opacity-0 group-hover:opacity-100 bg-(--rg-g) text-(--rg-on-g)"
+            title={t("folders_view.play")} onclick={Msg::Sagas(SagasMsg::Play(card.id, row.path.clone()))}>
+        <Icon icon="material-symbols:play-arrow-rounded" width={20} />
+    </button>
+</div>

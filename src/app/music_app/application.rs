@@ -44,6 +44,7 @@ use crate::models::home::HomeCell;
 use crate::mapper::home::DRAG_HOME;
 use crate::mapper::home::Size;
 use crate::models::folders::FoldersMsg;
+use crate::models::sagas::SagasMsg;
 use crate::models::amp_remote::{AmpRemoteMsg, AmpTab};
 use crate::core::amp_remote::model::{Command, NavKey, Transport, Zone};
 use crate::mapper::amp_remote::amp_remote_view::{wheel_nav, wheel_volume};
@@ -234,6 +235,7 @@ impl MusicApp {
             Route::Playlists => ui_file!("/ui/templates/playlists/PlaylistList.ui", context = cx, styles = css),
             Route::Library(Section::Mixes) => ui_file!("/ui/templates/mixes/Mixes.ui", context = cx, styles = css),
             Route::Library(Section::Folders) => ui_file!("/ui/templates/folders/Folders.ui", context = cx, styles = css),
+            Route::Library(Section::Sagas) => ui_file!("/ui/templates/sagas/Sagas.ui", context = cx, styles = css),
             Route::Library(Section::Years) => ui_file!("/ui/templates/years/Years.ui", context = cx, styles = css),
             Route::Library(Section::Quality) => ui_file!("/ui/templates/quality/Quality.ui", context = cx, styles = css),
             Route::Genre(_) | Route::Decade(_) | Route::Composer(_) | Route::Mix(_) | Route::Quality(_) => ui_file!("/ui/templates/genres/GenreDetail.ui", context = cx, styles = css),

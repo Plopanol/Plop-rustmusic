@@ -275,6 +275,7 @@ impl MusicApp {
             sorts,
             views,
             music_here: nb_files > 0,
+            saga_here: self.folders_current_saga().is_some(),
         })
     }
 

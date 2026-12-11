@@ -16,4 +16,6 @@ pub struct FoldersPage {
     pub window: ListWindow,
     /// Fichiers en grille.
     pub files_window: ListWindow,
+    /// Les dossiers marqués comme saga dans cette bibliothèque.
+    pub sagas: Vec<crate::entity::library::saga::Saga>,
 }

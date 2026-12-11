@@ -33,7 +33,7 @@ pub const ACCENTS: [(&str, &str); 10] = [
 ];
 
 /// Clé et libellé, dans l'ordre de référence.
-pub const LIBRARY_TABS: [(&str, &str); 10] = [
+pub const LIBRARY_TABS: [(&str, &str); 11] = [
     ("tracks", "library.tracks"),
     ("artists", "library.artists"),
     ("albums", "library.albums"),
@@ -41,6 +41,7 @@ pub const LIBRARY_TABS: [(&str, &str); 10] = [
     ("years", "library.years"),
     ("quality", "library.quality"),
     ("folders", "nav.folders"),
+    ("sagas", "library.sagas"),
     ("mixes", "library.mixes"),
     ("playlists", "nav.playlists"),
     ("workshop", "workshop.short"),

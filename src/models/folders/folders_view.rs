@@ -24,4 +24,6 @@ pub struct FoldersView {
     pub sorts: Vec<Choice>,
     pub views: Vec<Choice>,
     pub music_here: bool,
+    /// Le dossier ouvert est une saga.
+    pub saga_here: bool,
 }

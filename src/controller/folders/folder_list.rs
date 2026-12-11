@@ -2,7 +2,8 @@
 
 use crate::models::folders::*;
 use crate::app::music_app::MusicApp;
-use crate::commands::library::library_command;
+use crate::commands::library::{library_command, saga_command};
+use crate::models::layout::ToastKind;
 
 impl MusicApp {
     pub(crate) fn folders_open(&mut self) {
@@ -15,6 +16,55 @@ impl MusicApp {
             self.views.folders = Some(FoldersPage { library_id: library, sort: "name", ..Default::default() });
         }
         self.load_library_dirs();
+        self.folders_load_sagas();
+    }
+
+    fn folders_load_sagas(&mut self) {
+        let Some(library) = self.views.folders.as_ref().map(|p| p.library_id) else { return };
+        let app = self.backend.app.clone();
+        self.backend.call(
+            async move { saga_command::get_saga_folders(app.state(), library).await.unwrap_or_default() },
+            move |me, sagas| {
+                let Some(page) = me.views.folders.as_mut().filter(|p| p.library_id == library) else { return false };
+                page.sagas = sagas;
+                true
+            },
+        );
+    }
+
+    /// La saga du dossier ouvert, s'il en est une.
+    pub(crate) fn folders_current_saga(&self) -> Option<&crate::entity::library::saga::Saga> {
+        let page = self.views.folders.as_ref()?;
+        let path = page.path.as_deref()?.trim_end_matches(['/', '\\']);
+        page.sagas.iter().find(|s| s.path == path)
+    }
+
+    /// Marque le dossier ouvert comme saga, ou l'en retire.
+    fn folders_toggle_saga(&mut self) {
+        let Some(page) = self.views.folders.as_ref() else { return };
+        let Some(path) = page.path.clone() else { return };
+        let library = page.library_id;
+        let name = page.breadcrumb.last().map(|(n, _)| n.clone()).unwrap_or_else(|| path.clone());
+        let existing = self.folders_current_saga().map(|s| s.id);
+        let app = self.backend.app.clone();
+        self.backend.call(
+            async move {
+                match existing {
+                    Some(id) => saga_command::remove_saga(app.state(), id).await.map(|_| false),
+                    None => saga_command::add_saga(app.state(), library, path).await.map(|_| true),
+                }
+            },
+            move |me, result| {
+                let title = karbon_ui::intl::t("library.sagas");
+                match result {
+                    Ok(true) => me.toast(ToastKind::Success, title, Some(karbon_ui::intl::t("saga_view.added").replace("{name}", &name))),
+                    Ok(false) => me.toast(ToastKind::Info, title, Some(karbon_ui::intl::t("saga_view.removed").replace("{name}", &name))),
+                    Err(e) => me.toast(ToastKind::Error, title, Some(e.to_string())),
+                }
+                me.folders_load_sagas();
+                true
+            },
+        );
     }
 
     pub(crate) fn folders_navigate(&mut self, path: String, name: String) {
@@ -93,6 +143,10 @@ impl MusicApp {
                 if !queue.is_empty() {
                     self.play_list(queue, &start);
                 }
+                return true;
+            }
+            FoldersMsg::ToggleSaga => {
+                self.folders_toggle_saga();
                 return true;
             }
             FoldersMsg::Pick(i) => {

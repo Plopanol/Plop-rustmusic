@@ -7,6 +7,8 @@ pub enum FoldersMsg {
     /// Clic sur un fichier : lecture dans l'ordre du dossier.
     PlayFile(String),
     PlayFolder,
+    /// Marque le dossier ouvert comme saga, ou le retire des sagas.
+    ToggleSaga,
     /// En sélection : coche ou décoche le fichier de ce rang (parmi les fichiers du dossier).
     Pick(usize),
     /// Les fichiers du dossier dans l'atelier de tags.

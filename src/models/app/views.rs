@@ -17,6 +17,7 @@ pub struct Views {
     pub genres: Option<crate::models::genres::GenresPage>,
     pub genre: Option<crate::models::genres::GenrePage>,
     pub years: Option<crate::models::years::YearsPage>,
+    pub sagas: Option<crate::models::sagas::SagasPage>,
     pub quality: Option<crate::models::quality::QualityPage>,
     pub folders: Option<crate::models::folders::FoldersPage>,
     pub playlists: crate::models::playlists::PlaylistsPage,

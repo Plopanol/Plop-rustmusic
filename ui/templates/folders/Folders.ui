@@ -7,6 +7,19 @@
         <div class="@container shrink-0 pl-4 md:pl-8 pr-4 md:pr-14 pt-3 pb-2">
             <div class="flex flex-wrap @3xl:flex-nowrap items-center gap-2">
                 <SearchField class="flex-1 min-w-40 max-w-72" value={page.search.clone()} placeholder={fv.placeholder.clone()} clear_label={t("folders_view.clear")} field={Field::PageSearch} />
+                {#if !fv.is_root}
+                    {#if fv.saga_here}
+                        <button class="h-8.5 px-3 flex items-center gap-1.5 rounded-[10px] border text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors bg-(--rg-gbg) border-(--rg-gbd) text-(--rg-gtx) shrink-0"
+                                title={t("saga_view.unmark")} onclick={Msg::Folders(FoldersMsg::ToggleSaga)}>
+                            <Icon icon="material-symbols:auto-stories-rounded" width={18} /><div class="@max-5xl:hidden">{t("saga_view.is_saga")}</div>
+                        </button>
+                    {:else}
+                        <button class="h-8.5 px-3 flex items-center gap-1.5 rounded-[10px] border text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors bg-(--rg-carte) border-(--rg-bd) text-(--rg-tx2) hover:border-(--rg-bd2) hover:text-(--rg-tx) shrink-0"
+                                title={t("saga_view.mark")} onclick={Msg::Folders(FoldersMsg::ToggleSaga)}>
+                            <Icon icon="material-symbols:auto-stories-outline-rounded" width={18} /><div class="@max-5xl:hidden">{t("saga_view.mark_short")}</div>
+                        </button>
+                    {/if}
+                {/if}
                 {#if !fv.is_root && fv.has_files}
                     <button class="h-8.5 px-3 flex items-center gap-1.5 rounded-[10px] border text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors bg-(--rg-carte) border-(--rg-bd) text-(--rg-tx2) hover:border-(--rg-bd2) hover:text-(--rg-tx) shrink-0"
                             title={t("folders_view.play_folder")} onclick={Msg::Folders(FoldersMsg::PlayFolder)}>

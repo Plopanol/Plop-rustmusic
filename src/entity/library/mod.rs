@@ -10,5 +10,6 @@ pub mod library;
 pub mod dir_entry;
 pub mod library_stats;
 pub mod genre_view;
+pub mod saga;
 pub mod library_pin;
 pub mod artist_split;

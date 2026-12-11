@@ -1,0 +1,90 @@
+<div class="biblio-maquette flex flex-col h-full relative">
+    {@include "../library/LibraryHeader.ui"}
+    <div class="flex-1 min-h-0 overflow-hidden">
+    {#if let Some(sv) = self.sagas_view()}
+    <div class="h-full overflow-y-auto scrollbar-app pl-4 md:pl-8 pr-4 md:pr-14 pt-3 pb-16">
+        {#if sv.loading && sv.cards.is_empty()}
+            <div class="flex items-center justify-center py-20 text-(--rg-mu)"><Spinner width={26.} /></div>
+        {:else if sv.cards.is_empty()}
+            <div class="flex flex-col items-center justify-center py-20 px-6 text-center">
+                <div class="w-16 h-16 mb-5 rounded-2xl border flex items-center justify-center bg-(--rg-gbg) border-(--rg-gbd) text-(--rg-g)">
+                    <Icon icon="material-symbols:auto-stories-outline-rounded" width={30} />
+                </div>
+                <h3 class="text-base font-semibold text-(--rg-tx) mb-1.5">{t("saga_view.empty_title")}</h3>
+                <p class="text-sm text-(--rg-mu) max-w-md leading-relaxed">{t("saga_view.empty_desc")}</p>
+                <button class="mt-5 h-8.5 px-3 flex items-center gap-1.5 rounded-[10px] border text-[13px] font-semibold cursor-pointer transition-colors bg-(--rg-carte) border-(--rg-bd) text-(--rg-tx2) hover:border-(--rg-bd2) hover:text-(--rg-tx)"
+                        onclick={Msg::Go(Route::Library(Section::Folders))}>
+                    <Icon icon="material-symbols:folder-outline-rounded" width={18} /><div>{t("saga_view.go_folders")}</div>
+                </button>
+            </div>
+        {:else}
+            <div class="flex flex-col gap-3">
+            {#each sv.cards as card (card.id)}
+                <section class="rounded-2xl border border-(--rg-bd) bg-(--rg-carte)">
+                    <div class="flex items-center gap-4 p-3">
+                        {#if card.can_resume}
+                            <button class="group relative w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-(--rg-gbg) cursor-pointer" title={card.resume_label.as_str()}
+                                    onclick={Msg::Sagas(SagasMsg::Resume(card.id))}>
+                                {@include "SagaCover.ui"}
+                                <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity text-white">
+                                    <Icon icon="material-symbols:play-arrow-rounded" width={34} />
+                                </div>
+                            </button>
+                        {:else}
+                            <div class="relative w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-(--rg-gbg)">{@include "SagaCover.ui"}</div>
+                        {/if}
+
+                        <div class="flex-1 min-w-0">
+                            <div class="truncate text-base font-bold text-(--rg-tx)" title={card.path.as_str()}>{card.name}</div>
+                            <div class="mt-0.5 flex items-center gap-1 min-w-0 text-[13px] text-(--rg-mu)">
+                                {#if card.completed}<div class="text-(--rg-g)"><Icon icon="material-symbols:check-circle-rounded" width={15} /></div>{/if}
+                                <div class="truncate">{card.status}</div>
+                            </div>
+                            <div class="mt-2 flex items-center gap-2.5">
+                                <div class="flex-1 h-1.5 rounded-full bg-(--rg-bd) overflow-hidden">
+                                    <div class="h-full rounded-full bg-(--rg-g)" style:width={Length::Percent(card.percent)}></div>
+                                </div>
+                                <div class="shrink-0 font-mono text-[11px] text-(--rg-mu)">{card.percent_label}</div>
+                            </div>
+                            <div class="mt-1 truncate text-[12px] text-(--rg-mu2)">{card.stats}</div>
+                        </div>
+
+                        <div class="shrink-0 flex items-center gap-1.5">
+                            {#if card.can_resume}
+                                <button class="h-8.5 px-3.5 flex items-center gap-1.5 rounded-[10px] text-[13px] font-semibold cursor-pointer bg-(--rg-g) text-(--rg-on-g) hover:brightness-110"
+                                        onclick={Msg::Sagas(SagasMsg::Resume(card.id))}>
+                                    <Icon icon="material-symbols:play-arrow-rounded" width={20} /><div>{card.resume_label}</div>
+                                </button>
+                            {/if}
+                            <button class="w-8.5 h-8.5 flex items-center justify-center rounded-[10px] border cursor-pointer transition-colors bg-(--rg-carte) border-(--rg-bd) text-(--rg-tx2) hover:border-(--rg-bd2) hover:text-(--rg-tx)"
+                                    title={t("saga_view.episodes")} onclick={Msg::Sagas(SagasMsg::Expand(card.id))}>
+                                <Icon icon={if card.expanded { "material-symbols:expand-less-rounded" } else { "material-symbols:expand-more-rounded" }} width={20} />
+                            </button>
+                            <button class="w-8.5 h-8.5 flex items-center justify-center rounded-[10px] border cursor-pointer transition-colors bg-(--rg-carte) border-(--rg-bd) text-(--rg-tx2) hover:border-(--rg-bd2) hover:text-(--rg-tx)"
+                                    title={t("saga_view.reset")} onclick={Msg::Sagas(SagasMsg::Reset(card.id))}>
+                                <Icon icon="material-symbols:restart-alt-rounded" width={19} />
+                            </button>
+                            <button class="w-8.5 h-8.5 flex items-center justify-center rounded-[10px] border cursor-pointer transition-colors bg-(--rg-carte) border-(--rg-bd) text-(--rg-tx2) hover:border-red-400 hover:text-red-500"
+                                    title={t("saga_view.remove")} onclick={Msg::Sagas(SagasMsg::Remove(card.id))}>
+                                <Icon icon="material-symbols:bookmark-remove-outline-rounded" width={19} />
+                            </button>
+                        </div>
+                    </div>
+
+                    {#if card.expanded}
+                        <div class="border-t border-(--rg-bd) px-2 py-2">
+                            {#if let Some(rows) = &card.rows}
+                                {#each rows as row (row.path.as_str())}{@include "SagaRow.ui"}{/each}
+                            {:else}
+                                <div class="flex items-center justify-center py-6 text-(--rg-mu)"><Spinner width={22.} /></div>
+                            {/if}
+                        </div>
+                    {/if}
+                </section>
+            {/each}
+            </div>
+        {/if}
+    </div>
+    {/if}
+    </div>
+</div>

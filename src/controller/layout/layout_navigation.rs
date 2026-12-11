@@ -44,6 +44,7 @@ impl MusicApp {
             Route::Mix(key) => return self.mix_open(key.clone()),
             Route::Quality(pick) => return self.quality_detail_open(pick.clone()),
             Route::Library(Section::Folders) => return self.folders_open(),
+            Route::Library(Section::Sagas) => return self.sagas_open(),
             Route::Library(Section::Mixes) => return self.mixes_open(),
             Route::Playlists => return,
             Route::Playlist(id) => return self.playlist_open(*id),

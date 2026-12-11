@@ -7,3 +7,4 @@ pub mod pin_command;
 pub mod audit_command;
 pub mod search_command;
 pub mod sidebar_command;
+pub mod saga_command;
