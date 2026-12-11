@@ -117,6 +117,8 @@ impl MusicApp {
     /// Taille et position du mode normal gardées, fenêtre réduite, fixe
     /// et au premier plan.
     pub(crate) fn mini_enter(&mut self) {
+        // Épinglé ou non selon le réglage ; l'épingle du mini le change ensuite pour la session.
+        let pin_setting = self.data.flag_default_on("mini_always_on_top");
         let m = &mut self.views.mini;
         if m.active {
             return;
@@ -134,6 +136,7 @@ impl MusicApp {
         m.volume_open = false;
         m.height = COLLAPSED_H;
         m.anim = None;
+        m.pinned = pin_setting;
         let pinned = m.pinned;
         self.menu = None;
         let mut commands = Vec::new();

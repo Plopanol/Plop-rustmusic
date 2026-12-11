@@ -475,6 +475,12 @@ impl MusicApp {
             t("settings.mini_volume_layout_desc"),
             Control::Segmented(segments("mini_volume_layout", mini, &[("vertical", t("settings.vertical")), ("horizontal", t("settings.horizontal"))]), false),
         );
+        let pin_row = OptionRow::new(
+            "mini_always_on_top",
+            t("mini.pin"),
+            t("settings.mini_pin_desc"),
+            Control::Toggle(toggle_msg("mini_always_on_top"), self.visible("mini_always_on_top")),
+        );
 
         // ─── Options expert ───
         let effects = s("visual_effects");
@@ -592,7 +598,7 @@ impl MusicApp {
                 Some("settings.player_group"),
                 vec![self.keep(artists_row, "artistes artists album"), self.keep(pane_row, "en cours now playing file queue paroles lyrics flou blur"), self.keep(backdrop_row, "en cours now playing fond pochette cover flou blur transparence"), self.keep(motion_row, "en cours now playing animation volets fondu fade motion")],
             ),
-            self.option_group("mini", Some(t("settings.mini_group")), Some(t("settings.mini_group_hint")), Some("settings.mini_group"), vec![self.keep(mini_row, "mini volume")]),
+            self.option_group("mini", Some(t("settings.mini_group")), Some(t("settings.mini_group_hint")), Some("settings.mini_group"), vec![self.keep(mini_row, "mini volume"), self.keep(pin_row, "mini épingle pin dessus top")]),
             self.option_group(
                 "expert",
                 Some(t("settings.expert_group")),

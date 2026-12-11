@@ -940,6 +940,7 @@
     "buttons_note": "Eine ausgeblendete Schaltfläche lässt sich hier jederzeit wieder einblenden.",
     "mini_volume_layout": "Lautstärkeleiste",
     "mini_volume_layout_desc": "Ausrichtung der Blase, die sich am Lautsprecher öffnet",
+    "mini_pin_desc": "Hält den Mini-Player vor allen anderen Fenstern",
     "vertical": "Vertikal",
     "horizontal": "Horizontal",
     "shortcut_toggle_mini": "Mini-Player umschalten",

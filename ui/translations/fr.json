@@ -940,6 +940,7 @@
     "buttons_note": "Un bouton masqué se réaffiche ici à tout moment.",
     "mini_volume_layout": "Barre de volume",
     "mini_volume_layout_desc": "Sens de la bulle qui s'ouvre sur le haut-parleur",
+    "mini_pin_desc": "Garde le mini-lecteur au premier plan, par-dessus les autres fenêtres",
     "vertical": "Verticale",
     "horizontal": "Horizontale",
     "shortcut_toggle_mini": "Basculer en mini-lecteur",

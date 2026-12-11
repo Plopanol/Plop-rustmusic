@@ -940,6 +940,7 @@
     "buttons_note": "Un pulsante nascosto può essere mostrato di nuovo qui in qualsiasi momento.",
     "mini_volume_layout": "Barra del volume",
     "mini_volume_layout_desc": "Orientamento del fumetto che si apre sull'altoparlante",
+    "mini_pin_desc": "Mantiene il mini lettore davanti alle altre finestre",
     "vertical": "Verticale",
     "horizontal": "Orizzontale",
     "shortcut_toggle_mini": "Passa al mini lettore",

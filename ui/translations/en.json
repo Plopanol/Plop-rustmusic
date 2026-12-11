@@ -940,6 +940,7 @@
     "buttons_note": "A hidden button can be shown again here at any time.",
     "mini_volume_layout": "Volume bar",
     "mini_volume_layout_desc": "Direction of the bubble that opens on the speaker",
+    "mini_pin_desc": "Keeps the mini player in front of other windows",
     "vertical": "Vertical",
     "horizontal": "Horizontal",
     "shortcut_toggle_mini": "Toggle mini player",

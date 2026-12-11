@@ -940,6 +940,7 @@
     "buttons_note": "Un botón oculto puede volver a mostrarse aquí en cualquier momento.",
     "mini_volume_layout": "Barra de volumen",
     "mini_volume_layout_desc": "Orientación de la burbuja que se abre en el altavoz",
+    "mini_pin_desc": "Mantiene el minirreproductor delante de las demás ventanas",
     "vertical": "Vertical",
     "horizontal": "Horizontal",
     "shortcut_toggle_mini": "Cambiar al minirreproductor",

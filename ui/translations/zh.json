@@ -940,6 +940,7 @@
         "buttons_note": "隐藏的按钮可随时在此重新显示。",
         "mini_volume_layout": "音量条",
         "mini_volume_layout_desc": "点击扬声器图标时弹出的气泡方向",
+        "mini_pin_desc": "让迷你播放器始终显示在其他窗口之上",
         "vertical": "垂直",
         "horizontal": "水平",
         "shortcut_toggle_mini": "切换迷你播放器",

@@ -53,7 +53,7 @@ pub const DEFAULTS: &[(&str, &str)] = &[
     ("pins_hint_dismissed", "false"), ("show_pinned_albums", "true"), ("show_pinned_artists", "true"),
     ("show_help_bubbles", "true"), ("auto_download_artist_images", "true"), ("podcast_speed", "1"),
     ("podcast_refresh", "6h"), ("podcast_cleanup", "24h"), ("network_players", "false"), ("airplay", "false"),
-    ("artist_check_auto", "false"), ("accent_color", ""), ("mini_volume_layout", "vertical"), ("now_playing_pane", "stage"), ("now_playing_backdrop", "interface"), ("now_playing_motion", "shutters"),
+    ("artist_check_auto", "false"), ("accent_color", ""), ("mini_volume_layout", "vertical"), ("mini_always_on_top", "true"), ("now_playing_pane", "stage"), ("now_playing_backdrop", "interface"), ("now_playing_motion", "shutters"),
     ("blurred_backgrounds", "precomputed"), ("visual_effects", "auto"), ("shortcuts", ""), ("global_hotkeys", "false"), ("global_shortcuts", ""),
     ("show_sidebar_playlists", "true"), ("home_hidden", "[]"), ("home_order", "[]"), ("home_sizes", "{}"), ("home_heights", "{}"),
     ("show_home_customize", "true"), ("show_home_add_music", "true"), ("show_top_sidebar_toggle", "true"), ("show_top_history", "true"), ("show_top_search", "true"), ("top_search_align", "center"), ("show_top_mini", "true"), ("show_top_profile", "true"),
