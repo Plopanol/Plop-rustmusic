@@ -1053,8 +1053,7 @@ pub async fn get_similar_artists(
 }
 
 pub(crate) fn portraits_dir() -> PathBuf {
-    let mut folder = crate::app::platform::paths::data_root().unwrap_or_default();
-    folder.push("com.larevuegeek.rustmusic");
+    let mut folder = crate::app::platform::paths::app_data_dir();
     folder.push("covers");
     folder.push("artists");
     folder
@@ -1252,9 +1251,7 @@ pub async fn set_album_cover(
     let image_data = std::fs::read(&src)
         .map_err(AppError::from)?;
 
-    let mut covers_dir = crate::app::platform::paths::data_root().unwrap_or_default();
-    covers_dir.push("com.larevuegeek.rustmusic");
-    covers_dir.push("covers");
+    let covers_dir = crate::app::platform::paths::covers_dir();
 
     let saved_path = crate::helper::library::thumbnail_helper::thumbnail_saver(&covers_dir, &image_data, false)
         .map_err(AppError::from)?;
@@ -1334,9 +1331,7 @@ pub async fn apply_deezer_cover(
         .bytes().await
         .map_err(AppError::from)?;
 
-    let mut covers_dir = crate::app::platform::paths::data_root().unwrap_or_default();
-    covers_dir.push("com.larevuegeek.rustmusic");
-    covers_dir.push("covers");
+    let covers_dir = crate::app::platform::paths::covers_dir();
 
     let saved_path = crate::helper::library::thumbnail_helper::thumbnail_saver(&covers_dir, &bytes.to_vec(), false)
         .map_err(AppError::from)?;
@@ -1349,10 +1344,7 @@ pub async fn apply_deezer_cover(
 }
 
 fn covers_root() -> PathBuf {
-    let mut folder = crate::app::platform::paths::data_root().unwrap_or_default();
-    folder.push("com.larevuegeek.rustmusic");
-    folder.push("covers");
-    folder
+    crate::app::platform::paths::covers_dir()
 }
 
 const COVER_FIELDS: &[&str] = &["cover_xl", "cover_big", "cover_medium"];

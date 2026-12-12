@@ -240,9 +240,7 @@ pub async fn cleanup_played(pool: &SqlitePool) -> u64 {
 
 /// Pochettes : `covers/podcasts/{full,1x,2x}/<id>.jpg`, rangées comme les portraits d'artistes.
 fn covers_dir() -> PathBuf {
-    let mut dir = crate::app::platform::paths::data_root().unwrap_or_default();
-    dir.push("com.larevuegeek.rustmusic");
-    dir.push("covers");
+    let mut dir = crate::app::platform::paths::covers_dir();
     dir.push("podcasts");
     dir
 }

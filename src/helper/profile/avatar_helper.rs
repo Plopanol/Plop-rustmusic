@@ -8,8 +8,7 @@ use image::imageops::FilterType;
 const SIZE: u32 = 512;
 
 pub fn avatars_dir() -> PathBuf {
-    let mut dir = crate::app::platform::paths::data_root().unwrap_or_default();
-    dir.push("com.larevuegeek.rustmusic");
+    let mut dir = crate::app::platform::paths::app_data_dir();
     dir.push("avatars");
     dir
 }

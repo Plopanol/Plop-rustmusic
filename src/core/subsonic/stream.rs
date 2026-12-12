@@ -23,9 +23,7 @@ fn root() -> PathBuf {
     if cfg!(test) {
         return std::env::temp_dir().join(format!("rustmusic-tests-{}", std::process::id()));
     }
-    let mut dir = crate::app::platform::paths::data_root().unwrap_or_default();
-    dir.push("com.larevuegeek.rustmusic");
-    dir
+    crate::app::platform::paths::app_data_dir()
 }
 
 /// Dossier du cache des morceaux distants.

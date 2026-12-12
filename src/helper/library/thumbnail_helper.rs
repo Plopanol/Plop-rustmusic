@@ -43,10 +43,7 @@ const BLURRED_SIZE: u32 = 64;
 /// Pochette saturée puis floutée une fois, en cache : sous WebKitGTK, un `blur()`
 /// CSS sur une grande image se recalcule à chaque image. `blur` : écart-type à 64 px.
 pub fn blurred_cover(source: &str, saturation: f32, blur: f32) -> Result<PathBuf, String> {
-    let folder = crate::app::platform::paths::data_root()
-        .ok_or("dossier de données introuvable")?
-        .join("com.larevuegeek.rustmusic")
-        .join("covers")
+    let folder = crate::app::platform::paths::covers_dir()
         .join("flou");
     let key = format!("{:x}", md5::compute(format!("{source}|{saturation:.2}|{blur:.2}")));
     let output = folder.join(format!("{key}.jpg"));

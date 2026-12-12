@@ -43,8 +43,9 @@ fn rotate_log(path: &std::path::Path) {
 }
 
 fn init_logger() {
-    let mut log_dir = crate::app::platform::paths::data_root().unwrap_or_else(|| std::path::PathBuf::from("."));
-    log_dir.push("com.larevuegeek.rustmusic");
+    // Avant toute création de `data/` : reprend les données de l'ancien emplacement.
+    crate::app::platform::paths::migrate_legacy_data();
+    let mut log_dir = crate::app::platform::paths::app_data_dir();
     log_dir.push("logs");
     fs::create_dir_all(&log_dir).ok();
 
@@ -208,7 +209,7 @@ pub fn run() -> karbon_ui::Result<()> {
     // `RustMusic /play` : gardé jusqu'à ce que l'interface soit prête.
     crate::core::system::launch_args::remember_startup();
 
-    let database_url: String = get_database_url("com.larevuegeek.rustmusic", "rustmusic.db".into());
+    let database_url: String = get_database_url("", "rustmusic.db".into());
     log::info!("SQLite DB = {}", database_url);
 
     // Pas d'`expect` : c'est le seul point de démarrage qui échoue pour une

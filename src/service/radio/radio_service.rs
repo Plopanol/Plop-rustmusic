@@ -34,9 +34,7 @@ pub fn ensure_enabled() -> Result<(), AppError> {
 
 /// Logos : `covers/radios/<md5 de l'address>.png`, partagés entre profils et annuaire.
 fn logos_dir() -> PathBuf {
-    let mut dir = crate::app::platform::paths::data_root().unwrap_or_default();
-    dir.push("com.larevuegeek.rustmusic");
-    dir.push("covers");
+    let mut dir = crate::app::platform::paths::covers_dir();
     dir.push("radios");
     dir
 }

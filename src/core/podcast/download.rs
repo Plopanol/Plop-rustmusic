@@ -33,8 +33,7 @@ const UNSEEN_WAIT: Duration = Duration::from_millis(20);
 
 /// Dossier des épisodes téléchargés.
 pub fn episodes_dir() -> PathBuf {
-    let mut dir = crate::app::platform::paths::data_root().unwrap_or_default();
-    dir.push("com.larevuegeek.rustmusic");
+    let mut dir = crate::app::platform::paths::app_data_dir();
     dir.push("podcasts");
     dir
 }
