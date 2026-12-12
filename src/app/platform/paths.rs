@@ -60,3 +60,60 @@ fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
     }
     Ok(())
 }
+
+/// Colonnes de la base qui gardent un chemin absolu vers `data/` (pochettes, avatars, épisodes…).
+const PATH_COLUMNS: &[(&str, &str)] = &[
+    ("library", "cover"),
+    ("library_albums", "cover_url"),
+    ("library_artists", "custom_image_url"),
+    ("library_cache", "thumbnail_path"),
+    ("library_cache", "path"),
+    ("playlists", "cover"),
+    ("profil", "avatar"),
+    ("queue_tracks", "cover"),
+    ("queue_tracks", "path"),
+    ("podcasts", "cover_path"),
+    ("podcast_episodes", "local_path"),
+    ("podcast_episodes", "file_path"),
+    ("radio_stations", "logo_path"),
+    ("radio_recent", "logo_path"),
+    ("composer_images", "image_url"),
+    ("search_recent", "cover"),
+    ("offline_tracks", "path"),
+    ("recent_files", "path"),
+    ("track_liked", "path"),
+];
+
+/// Portable : si le dossier de l'application a bougé (zip, copie, autre lecteur), les chemins
+/// absolus gardés en base vers `data/` sont réécrits vers le nouvel emplacement.
+pub async fn rebase_stored_paths(pool: &sqlx::SqlitePool) {
+    let marker = app_data_dir().join(".racine");
+    let new_root = app_data_dir().to_string_lossy().into_owned();
+    let mut old_root = std::fs::read_to_string(&marker).unwrap_or_default().trim().to_string();
+    if old_root.is_empty() {
+        // Première fois : les chemins viennent de l'ancien dossier (`%APPDATA%\…`), s'il a été repris.
+        if let Some(legacy) = dirs::data_dir().map(|d| d.join(IDENTIFIER)).filter(|d| d.is_dir()) {
+            old_root = legacy.to_string_lossy().into_owned();
+        }
+    }
+    if old_root == new_root {
+        return;
+    }
+    if !old_root.is_empty() && old_root != new_root {
+        for (from, to) in [
+            (old_root.clone(), new_root.clone()),
+            (old_root.replace('\\', "/"), new_root.replace('\\', "/")),
+        ] {
+            for (table, column) in PATH_COLUMNS {
+                let sql = format!(
+                    "UPDATE {table} SET {column} = ?1 || substr({column}, length(?2) + 1) WHERE substr({column}, 1, length(?2)) = ?2"
+                );
+                if let Err(e) = sqlx::query(sqlx::AssertSqlSafe(sql)).bind(&to).bind(&from).execute(pool).await {
+                    log::debug!("Chemins {table}.{column} non réécrits : {e}");
+                }
+            }
+        }
+        log::info!("Dossier déplacé : chemins réécrits de {old_root} vers {new_root}");
+    }
+    let _ = std::fs::write(&marker, &new_root);
+}

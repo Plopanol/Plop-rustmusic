@@ -206,6 +206,13 @@ pub fn run() -> karbon_ui::Result<()> {
 
     // ─── INITIALISATION DU LOGGER ────────────────────────────────
     init_logger();
+    // Portable : les fichiers temporaires vont aussi dans `data/tmp` (avant tout autre thread).
+    let tmp = crate::app::platform::paths::app_data_dir().join("tmp");
+    if std::fs::create_dir_all(&tmp).is_ok() {
+        std::env::set_var("TMP", &tmp);
+        std::env::set_var("TEMP", &tmp);
+        std::env::set_var("TMPDIR", &tmp);
+    }
     // `RustMusic /play` : gardé jusqu'à ce que l'interface soit prête.
     crate::core::system::launch_args::remember_startup();
 
@@ -222,6 +229,8 @@ pub fn run() -> karbon_ui::Result<()> {
             &crate::helper::fatal::explain_migration(&error),
         ),
     };
+
+    runtime::block_on(crate::app::platform::paths::rebase_stored_paths(&app_state.pool));
 
     // Avant tout appel audio : sans cookie, CPAL perd PulseAudio et retombe sur ALSA.
     #[cfg(target_os = "linux")]

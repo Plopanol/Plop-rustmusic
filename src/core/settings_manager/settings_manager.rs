@@ -22,27 +22,20 @@ pub struct SettingsManager;
 
 impl SettingsManager {
     pub fn get_config_file() -> PathBuf {
-        let home_dir = match env::var_os("HOME") {
-            // Pour les systèmes Unix-like
-            Some(path) => PathBuf::from(path),
-            None => match env::var_os("USERPROFILE") {
-                // Pour Windows
-                Some(path) => PathBuf::from(path),
-                None => PathBuf::new(), // Retourner un chemin vide en cas d'erreur
-            },
-        };
+        // Portable : la config vit dans `data/`, à côté de l'exécutable.
+        let dir = crate::app::platform::paths::app_data_dir();
+        let _ = fs::create_dir_all(&dir);
+        let config_path = dir.join("config.json");
 
-        let mut config_path = home_dir;
-        config_path.push(".rust-music");
-
-        //Si le dossier n'existe pas on le créé
-        let exist_dir: bool = Path::new(&config_path).is_dir();
-        if !exist_dir {
-            let _ = fs::create_dir(&config_path);
+        // Reprise unique de l'ancien emplacement (`~/.rust-music/config.json`).
+        if !config_path.exists() {
+            let old = env::var_os("HOME")
+                .or_else(|| env::var_os("USERPROFILE"))
+                .map(|h| PathBuf::from(h).join(".rust-music").join("config.json"));
+            if let Some(old) = old.filter(|o| o.is_file()) {
+                let _ = fs::copy(old, &config_path);
+            }
         }
-
-        //On ajoute le fichier de configuration
-        config_path.push("config.json");
 
         config_path
     }
