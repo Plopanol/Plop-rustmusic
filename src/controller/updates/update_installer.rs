@@ -9,6 +9,10 @@ use crate::models::layout::Update;
 
 /// Adresse des versions ; `{{target}}-{{arch}}` (« windows-x86_64 ») : la clé sous laquelle le
 /// serveur range les paquets.
+/// Fork : le serveur de mises à jour est celui de RustMusic, dont les paquets remplaceraient Plop-Music.
+/// Aucune vérification, ni automatique ni manuelle.
+pub(crate) const UPDATES_ENABLED: bool = false;
+
 pub(crate) const ENDPOINT: &str = "https://rustmusic.dev/api/releases/{{target}}-{{arch}}/{{current_version}}";
 
 /// Clé publique minisign (`tauri signer`) : les paquets sont signés par sa clé secrète.
@@ -40,7 +44,7 @@ impl MusicApp {
     /// mises à jour » coupé, sous Flatpak, en aperçu et dans une compilation de développement
     /// (la vérification manuelle reste possible).
     pub(crate) fn updater_start(&mut self) {
-        if flathub() || self.export || cfg!(debug_assertions) || !self.data.flag_default_on("check_updates") {
+        if !UPDATES_ENABLED || flathub() || self.export || cfg!(debug_assertions) || !self.data.flag_default_on("check_updates") {
             return;
         }
         self.update_check_after(5000, 0);
@@ -55,6 +59,9 @@ impl MusicApp {
     /// `silent` (vérification automatique) n'affiche ni « à jour » ni les
     /// erreurs.
     pub(crate) fn update_check(&mut self, silent: bool, attempt: usize) -> bool {
+        if !UPDATES_ENABLED {
+            return false;
+        }
         let banners = &mut self.views.banners;
         if banners.checking || matches!(banners.update, Update::Downloading(..) | Update::Installing | Update::Ready(_)) {
             return false;

@@ -84,7 +84,7 @@ impl MusicApp {
                 update_media_metadata(m);
             } else if let Some(t) = track.as_ref() {
                 update_media_metadata(MediaMetadataPayload {
-                    title: if t.title.is_empty() { "RustMusic".into() } else { t.title.clone() },
+                    title: if t.title.is_empty() { "Plop-Music".into() } else { t.title.clone() },
                     artist: t.artist.clone(),
                     album: Some(album),
                     cover_path: t.cover.clone(),

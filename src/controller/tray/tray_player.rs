@@ -35,7 +35,7 @@ impl MusicApp {
         // à sa gauche) ; karbon-ui ramène la fenêtre dans l'écran de l'icône.
         let left = anchor.0 - width / 2;
         let options = WindowOptions {
-            title: "RustMusic",
+            title: "Plop-Music",
             x: if cfg!(target_os = "macos") { left } else { left.max(GAP) },
             y: if below { anchor.1 + GAP } else { anchor.1 - height - GAP },
             width,

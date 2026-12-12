@@ -6,7 +6,7 @@
                 <div class="w-9.5 h-9.5 rounded-[11px] flex items-center justify-center bg-linear-145 from-green-400 to-green-700 text-[#04130a] shadow-[0_10px_24px_-6px_rgba(34,197,94,0.6)]">
                     <Icon icon="lucide:headphones" width={20} />
                 </div>
-                <div>RustMusic</div>
+                <div>Plop-Music</div>
             </div>
             <div class="flex items-center gap-2.5">
                 {#if ps.managing}

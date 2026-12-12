@@ -35,12 +35,12 @@ BEGIN
     BLOCK "040904b0"
     BEGIN
       VALUE "CompanyName", "LaRevueGeeK"
-      VALUE "FileDescription", "Plop-RustMusic"
+      VALUE "FileDescription", "Plop-Music"
       VALUE "FileVersion", "{version}"
-      VALUE "InternalName", "rustmusic"
+      VALUE "InternalName", "Plop-Music"
       VALUE "LegalCopyright", "GPL-3.0-only"
-      VALUE "OriginalFilename", "rustmusic.exe"
-      VALUE "ProductName", "Plop-RustMusic"
+      VALUE "OriginalFilename", "Plop-Music.exe"
+      VALUE "ProductName", "Plop-Music"
       VALUE "ProductVersion", "{version}"
     END
   END

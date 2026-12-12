@@ -1,21 +1,21 @@
-RustMusic - free and open-source music player
+Plop-Music - free and open-source music player
 https://rustmusic.dev
 
 LICENSE
 
-RustMusic is free software, released under the GNU General Public License,
+Plop-Music is free software, released under the GNU General Public License,
 version 3 (GPL-3.0-only). You may use, study, share and modify it. The full
 license text: https://www.gnu.org/licenses/gpl-3.0.html
 
 PRIVACY
 
-RustMusic keeps your library, playlists, history and settings on this
+Plop-Music keeps your library, playlists, history and settings on this
 computer. It has no analytics, no telemetry and no advertising, and never
 uploads your music files.
 
 It contacts other systems only in these cases:
 
-- Update check at startup (rustmusic.dev): RustMusic version, operating
+- Update check at startup (rustmusic.dev): Plop-Music version, operating
   system and processor architecture.
   Turn off: Settings > General > Check for updates.
 - Artist portraits for your library (Deezer, Wikipedia): artist names.

@@ -61,7 +61,7 @@ impl Holder {
 
     #[zbus(property)]
     fn application_name(&self) -> String {
-        "RustMusic".into()
+        "Plop-Music".into()
     }
 
     #[zbus(property)]

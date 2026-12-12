@@ -1,6 +1,6 @@
 {#if (self.booting && !self.export) || self.export_boot}
     <div class="absolute inset-0 z-[300] flex items-center justify-center bg-(--c-fond) dark:bg-[#0b0d0c]"
-         aria-label="RustMusic" data-exit="popin-fade-out 250ms ease">
+         aria-label="Plop-Music" data-exit="popin-fade-out 250ms ease">
         <div class="w-full max-w-[620px] max-h-full mx-6 py-8 flex flex-col items-center gap-7">
             <div class="shrink-0 flex items-center justify-center gap-1.5">
                 <div class="flex text-[#16a34a] dark:text-[#2bcc63]"><Icon icon="ph:headphones-fill" width={34} /></div>

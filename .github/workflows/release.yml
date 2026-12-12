@@ -110,10 +110,10 @@ jobs:
           done
           if [ "${{ matrix.target }}" = "universal-apple-darwin" ]; then
             mkdir -p target/universal-apple-darwin/release
-            lipo -create -output target/universal-apple-darwin/release/rustmusic \
-              target/aarch64-apple-darwin/release/rustmusic \
-              target/x86_64-apple-darwin/release/rustmusic
-            lipo -info target/universal-apple-darwin/release/rustmusic
+            lipo -create -output target/universal-apple-darwin/release/Plop-Music \
+              target/aarch64-apple-darwin/release/Plop-Music \
+              target/x86_64-apple-darwin/release/Plop-Music
+            lipo -info target/universal-apple-darwin/release/Plop-Music
           fi
 
       # La clé du secret, nettoyée (espaces et sauts de ligne d'un copier-coller) dans un

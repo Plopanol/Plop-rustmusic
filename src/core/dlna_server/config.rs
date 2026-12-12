@@ -24,7 +24,7 @@ impl Default for DlnaConfig {
     fn default() -> Self {
         Self {
             port: 8200,
-            friendly_name: "RustMusic Media Server".to_string(),
+            friendly_name: "Plop-Music Media Server".to_string(),
             uuid: uuid::Uuid::new_v4().to_string(),
             bind_address: IpAddr::V4(std::net::Ipv4Addr::UNSPECIFIED),
         }

@@ -18,7 +18,7 @@ impl MusicApp {
         if !self.data.flag("show_notifications") {
             return;
         }
-        let title = if track.title.is_empty() { "RustMusic".to_string() } else { track.title.clone() };
+        let title = if track.title.is_empty() { "Plop-Music".to_string() } else { track.title.clone() };
         let body = track.artist.clone().unwrap_or_default();
         let cover = track.cover.clone().filter(|c| !c.is_empty() && !c.starts_with("http"));
         self.backend.fire(async move {

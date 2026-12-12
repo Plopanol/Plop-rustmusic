@@ -13,6 +13,10 @@ categories = ["multimedia::audio"]
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
+[[bin]]
+name = "Plop-Music"
+path = "src/main.rs"
+
 [lib]
 name = "rustmusic_lib"
 crate-type = ["rlib"]
@@ -144,7 +148,7 @@ embed-resource = "3"
 # à jour automatique. Avec `CARGO_PACKAGER_SIGN_PRIVATE_KEY` (clé minisign, secret de la
 # CI), chaque paquet reçoit sa signature `.sig` et le `.app` son `.app.tar.gz`.
 [package.metadata.packager]
-product-name = "Plop-RustMusic"
+product-name = "Plop-Music"
 identifier = "com.larevuegeek.rustmusic"
 publisher = "larevuegeek"
 category = "Music"
@@ -153,7 +157,7 @@ out-dir = "target/packages"
 # Licence, confidentialité et signature de code, affichées par l'installeur Windows (page
 # de licence) et par le .dmg (contrat de licence), comme le demande SignPath Foundation.
 license-file = "packaging/installer-notice.txt"
-binaries = [{ path = "rustmusic", main = true }]
+binaries = [{ path = "Plop-Music", main = true }]
 icons = ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
 
 [package.metadata.packager.nsis]

@@ -29,7 +29,7 @@ impl MusicApp {
                 self.views.whats_new.viewed = true;
                 self.views.whats_new.index = 0;
                 // Grande fenêtre sans cadre ; `bare` implique `flush`.
-                self.open_popin(Popin { title: format!("RustMusic {VERSION}"), icon: None, body: PopinBody::WhatsNew, size: PopinSize::Lg, bare: true, flush: true });
+                self.open_popin(Popin { title: format!("Plop-Music {VERSION}"), icon: None, body: PopinBody::WhatsNew, size: PopinSize::Lg, bare: true, flush: true });
             }
             WhatsNewMsg::OpenIfDue => {
                 if n == 0 || !self.data.flag(AT_STARTUP) || self.data.libraries.is_empty() || self.views.popin.is_some() {

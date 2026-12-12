@@ -23,7 +23,7 @@ const KEY_NAME: &str = "dlna_friendly_name";
 const KEY_PORT: &str = "dlna_port";
 const KEY_UUID: &str = "dlna_uuid";
 
-const DEFAULT_NAME: &str = "RustMusic Media Server";
+const DEFAULT_NAME: &str = "Plop-Music Media Server";
 const DEFAULT_PORT: u16 = 8200;
 
 // ─── Public type returned to the frontend ──────────────────────────────
