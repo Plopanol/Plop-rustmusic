@@ -1988,6 +1988,8 @@ dependencies = [
 [[package]]
 name = "karbon-ui"
 version = "0.3.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f7bda93a19cb1c40825598519284d59f651d53775ea752e8241fb8e7f5023736"
 dependencies = [
  "block2",
  "karbon-ui-macros",
@@ -2011,10 +2013,14 @@ dependencies = [
 [[package]]
 name = "karbon-ui-macros"
 version = "0.3.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a22f2ad6d6ee50cd8c7037e1c18255907ed1fb2f4d1383c0d1ae8d3c1d77db73"
 
 [[package]]
 name = "karbon-updater"
 version = "0.3.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef01671c50c08cba8f7175c718f57b4d57c5dd01c721a3d7f04bc89b11d237c9"
 dependencies = [
  "minisign-verify",
  "ureq",
@@ -4248,7 +4254,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
