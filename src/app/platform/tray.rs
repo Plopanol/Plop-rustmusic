@@ -30,7 +30,7 @@ impl MusicApp {
     /// Pose l'icône, ou la met à jour (langue changée, morceau ou lecture sous Linux).
     pub(crate) fn tray_refresh(&mut self) {
         let mut tray = TrayIcon::new(IMAGE)
-            .tooltip("RustMusic")
+            .tooltip("Plop-RustMusic")
             // macOS : le casque est une forme d'une couleur, teinte comme la barre des menus.
             .template(true);
         if PLAYER_MENU {
@@ -38,7 +38,7 @@ impl MusicApp {
             tray = match &state.now_playing {
                 Some((title, artist)) => {
                     let label = if artist.is_empty() { title.clone() } else { format!("{title} — {artist}") };
-                    tray.tooltip(format!("RustMusic — {label}"))
+                    tray.tooltip(format!("Plop-RustMusic — {label}"))
                         .disabled_item(NOW_PLAYING, label)
                         .item(PLAY_PAUSE, t(if state.playing { "tray.pause" } else { "tray.play" }))
                         .item(PREVIOUS, t("tray.previous"))

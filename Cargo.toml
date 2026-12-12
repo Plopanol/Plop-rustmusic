@@ -144,7 +144,7 @@ embed-resource = "3"
 # à jour automatique. Avec `CARGO_PACKAGER_SIGN_PRIVATE_KEY` (clé minisign, secret de la
 # CI), chaque paquet reçoit sa signature `.sig` et le `.app` son `.app.tar.gz`.
 [package.metadata.packager]
-product-name = "RustMusic"
+product-name = "Plop-RustMusic"
 identifier = "com.larevuegeek.rustmusic"
 publisher = "larevuegeek"
 category = "Music"

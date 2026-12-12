@@ -64,7 +64,7 @@ pub fn run(app: AppHandle, events: Receiver<Event>) -> karbon_ui::Result<()> {
         ..options
     };
     let mut options = WindowOptions {
-        title: "RustMusic",
+        title: "Plop-RustMusic",
         width: 1280,
         height: 900,
         min_width: crate::controller::player::mini_window::NORMAL_MIN.0,
