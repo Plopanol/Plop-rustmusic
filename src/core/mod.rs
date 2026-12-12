@@ -231,6 +231,7 @@ pub mod system {
     pub mod remount;
     pub mod render_mode;
     pub mod sandbox;
+    pub mod single_instance;
     pub mod sleep;
     pub mod startup_report;
     pub mod system_language;

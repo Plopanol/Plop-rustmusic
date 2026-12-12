@@ -213,6 +213,13 @@ pub fn run() -> karbon_ui::Result<()> {
         std::env::set_var("TEMP", &tmp);
         std::env::set_var("TMPDIR", &tmp);
     }
+    // Une seule instance par dossier de données : la base et les réglages ne se partagent pas.
+    if !crate::core::system::single_instance::acquire() {
+        crate::helper::fatal::fatal(
+            "Plop-Music",
+            "Plop-Music est déjà ouvert (vérifiez la zone de notification).",
+        );
+    }
     // `RustMusic /play` : gardé jusqu'à ce que l'interface soit prête.
     crate::core::system::launch_args::remember_startup();
 
